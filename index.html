@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self' mailto:; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self' mailto:; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Арсеній Богун — сайти для малого бізнесу від 100 $</title>
   <meta name="description" content="Веб-розробник із 2 роками досвіду. Лендінги, сайти-візитки та інтернет-магазини для малого бізнесу від 100 $, Telegram-боти для замовлень за 700 грн.">
@@ -350,6 +350,7 @@
           <textarea id="f-msg" name="message" rows="4" required maxlength="1500" aria-describedby="e-msg"></textarea>
           <p class="field__error" id="e-msg"></p>
         </div>
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
         <button class="btn btn--solid btn--lg btn--full" type="submit">Надіслати заявку</button>
         <p class="form__status" role="status" aria-live="polite"></p>
       </form>

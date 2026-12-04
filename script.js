@@ -1,7 +1,10 @@
-/* Налаштування контактів: сюди приходять заявки з форми */
+/* Налаштування контактів: сюди приходять заявки з форми.
+   web3formsKey — ключ з https://web3forms.com (вводите свою пошту, ключ приходить листом).
+   Поки ключ порожній, форма відкриває поштову програму відвідувача, як раніше. */
 const CONFIG = {
   email: 'arsenbogun9835@gmail.com',
-  telegram: 'https://t.me/AWDBerd'
+  telegram: 'https://t.me/AWDBerd',
+  web3formsKey: 'fdb98f6a-51c5-4fa8-8881-1e7145322c63'
 };
 
 (() => {
@@ -46,10 +49,16 @@ const CONFIG = {
     [$('#top'), $('#contact'), $('.footer')].forEach((el) => el && io.observe(el));
   }
 
-  /* Form: validate, then open the mail app with the request filled in */
+  /* Form: validate, then send through Web3Forms (lead arrives by email).
+     Without a key, or if sending fails, fall back to the visitor's mail app. */
   const form = $('[data-form]');
   if (form) {
     const status = $('.form__status', form);
+    const submitBtn = $('button[type="submit"]', form);
+    const say = (text, isError = false) => {
+      status.textContent = text;
+      status.classList.toggle('is-error', isError);
+    };
     const rules = {
       name: { el: $('#f-name'), err: $('#e-name'), msg: 'Напишіть, як до вас звертатися' },
       contact: { el: $('#f-contact'), err: $('#e-contact'), msg: 'Залиште Telegram, телефон або email, щоб я міг відповісти' },
@@ -62,9 +71,14 @@ const CONFIG = {
       return ok;
     };
     Object.values(rules).forEach((r) => r.el.addEventListener('blur', () => { if (r.el.value) check(r); }));
-    form.addEventListener('submit', (e) => {
+    const openMail = (subject, body) => {
+      window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    };
+    let sending = false;
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      status.textContent = '';
+      if (sending) return;
+      say('');
       const results = Object.values(rules).map(check);
       if (results.includes(false)) {
         const firstBad = Object.values(rules).find((r) => r.el.getAttribute('aria-invalid') === 'true');
@@ -72,16 +86,51 @@ const CONFIG = {
         return;
       }
       const data = new FormData(form);
-      const subject = `Заявка на сайт: ${data.get('type')}`;
-      const body = [
-        `Ім'я: ${data.get('name')}`,
-        `Контакт: ${data.get('contact')}`,
-        `Тип сайту: ${data.get('type')}`,
-        '',
-        String(data.get('message'))
-      ].join('\n');
-      window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      status.textContent = 'Відкриваю вашу пошту з готовим листом. Якщо вона не відкрилась — напишіть мені в Telegram.';
+      if (data.get('botcheck')) return; // honeypot ticked: a bot, drop silently
+      const name = String(data.get('name')).trim();
+      const contact = String(data.get('contact')).trim();
+      const type = String(data.get('type'));
+      const message = String(data.get('message')).trim();
+      const subject = `Заявка на сайт: ${type}`;
+      const body = [`Ім'я: ${name}`, `Контакт: ${contact}`, `Тип сайту: ${type}`, '', message].join('\n');
+
+      if (!CONFIG.web3formsKey) {
+        openMail(subject, body);
+        say('Відкриваю вашу пошту з готовим листом. Якщо вона не відкрилась — напишіть мені в Telegram.');
+        return;
+      }
+
+      sending = true;
+      submitBtn.disabled = true;
+      say('Надсилаю…');
+      const payload = {
+        access_key: CONFIG.web3formsKey,
+        subject,
+        from_name: 'Портфоліо — заявка',
+        "Ім'я": name,
+        'Контакт': contact,
+        'Тип сайту': type,
+        'Про бізнес': message
+      };
+      // If the contact is an email, "Reply" in Gmail goes straight to the client
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) payload.replyto = contact;
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.success) throw new Error(json.message || `HTTP ${res.status}`);
+        form.reset();
+        Object.values(rules).forEach((r) => r.el.removeAttribute('aria-invalid'));
+        say('Дякую! Заявку отримав, відповім того ж дня.');
+      } catch (err) {
+        say('Не вдалося надіслати. Напишіть мені в Telegram @AWDBerd або спробуйте ще раз.', true);
+      } finally {
+        sending = false;
+        submitBtn.disabled = false;
+      }
     });
   }
 

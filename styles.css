@@ -319,6 +319,8 @@ h3 { font-size: clamp(18px, 1.5vw, 21px); letter-spacing: -.01em; }
 .field__error:empty { display: none; }
 .form__status { font-weight: 500; color: #146C43; }
 .form__status:empty { display: none; }
+.form__status.is-error { color: #B42318; }
+.form button[type="submit"]:disabled { opacity: .6; cursor: progress; }
 
 /* ===== Footer (closing) ===== */
 .footer { background: var(--dark); color: #fff; min-height: 100svh; display: flex; align-items: flex-end; padding-block: calc(var(--nav-h) + 48px) 40px; }
