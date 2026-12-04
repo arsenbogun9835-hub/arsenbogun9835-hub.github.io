@@ -263,8 +263,7 @@
   /* ---------- Claudes around the page ---------- */
   const crewPlan = [
     { sel: '.rows', type: 'patrol' },
-    { sel: '.featured .browser', type: 'sit', f: 0.82, cls: 'peer mag' },
-    { sel: '.cases .case:nth-child(2)', type: 'sit', f: 0.22, cls: 'idle' },
+    { sel: '.rig3d .browser', type: 'sit', f: 0.82, cls: 'peer mag' },
     { sel: '.features', type: 'patrol' },
     { sel: '.steps', type: 'patrol' },
     { sel: '.editor', type: 'sit', f: 0.72, cls: 'peer mag' },

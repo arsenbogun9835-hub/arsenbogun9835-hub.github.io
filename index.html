@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self' mailto:; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self' mailto:; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Арсеній Богун — сайти для малого бізнесу від 100 $</title>
   <meta name="description" content="Веб-розробник із 2 роками досвіду. Лендінги, сайти-візитки та інтернет-магазини для малого бізнесу від 100 $, Telegram-боти для замовлень за 700 грн.">
@@ -27,6 +27,7 @@
   <link rel="preload" as="image" href="assets/img/demos/nocta-desktop.jpg" fetchpriority="high">
   <script src="script.js" defer></script>
   <script src="crew.js" defer></script>
+  <script src="pc3d.js" defer></script>
 </head>
 <body>
 <!--
@@ -35,7 +36,7 @@
   type: Unbounded (headings) + Onest (text), both with Cyrillic
   hero: split, the latest work (NOCTA computer club, live demo in projects/nocta/) on a laptop and a phone · moment: word-highlight (type-led)
   rhythm: surface-pairs + one dark band · buttons: solid · close: close-type
-  Projects: screenshots in assets/img/demos/<id>-desktop|mobile|long.webp (names, cities, phones blurred)
+  Work: one frame with the rotatable 3D PC from NOCTA (pc3d.js, three.js r128 from cdnjs, loaded when near the screen)
 -->
 <a class="skip" href="#main">Перейти до змісту</a>
 
@@ -136,65 +137,23 @@
     <div class="wrap">
       <div class="head">
         <h2 id="work-h">Мої роботи. <span class="muted">Остання — комп'ютерний клуб NOCTA.</span></h2>
-        <p class="head__lead">NOCTA можна відкрити й погортати. На скриншотах інших робіт розмиті назви, міста, телефони й адреси.</p>
+        <p class="head__lead">Покрутіть модель мишкою або пальцем. Сам сайт клубу можна відкрити й погортати.</p>
       </div>
 
-      <article class="featured">
-        <a class="featured__media" href="projects/nocta/" target="_blank" rel="noopener">
-          <div class="browser">
-            <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">nocta / схема залу</span></div>
-            <img class="browser__shot" src="assets/img/demos/nocta-hall.jpg" width="1200" height="750" alt="Схема залу клубу NOCTA: загальний зал на 27 місць, VIP-кімната і буткемп, вільні й зайняті місця, 24 з 40 вільно" loading="lazy">
+      <figure class="rig3d">
+        <div class="browser rig3d__frame">
+          <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">nocta / 3D-модель ПК</span></div>
+          <div class="rig3d__stage" data-rig>
+            <canvas tabindex="0" role="img" aria-label="3D-модель ігрового ПК із сайту клубу NOCTA. Потягніть або натисніть стрілки, щоб покрутити"></canvas>
+            <p class="rig3d__hint" aria-hidden="true">Потягніть, щоб покрутити</p>
+            <p class="rig3d__fallback" hidden>3D-модель не завантажилась у цьому браузері. <a href="projects/nocta/" target="_blank" rel="noopener">Відкрийте сайт клубу NOCTA</a>, щоб подивитися.</p>
           </div>
-        </a>
-        <div class="featured__body">
-          <span class="tag tag--accent">Остання робота</span>
-          <h3>Комп'ютерний клуб NOCTA</h3>
-          <p>Односторінковий сайт клубу на 40 ПК: 3D-модель ігрового комп'ютера, схема залу з вільними місцями, три зали, ціни й бронь.</p>
-          <ul class="checks">
-            <li>ПК у 3D розбирається на деталі, коли гортаєте</li>
-            <li>Схема залу: місце обирається просто на ній</li>
-            <li>Бронь із підсумком вартості</li>
-            <li>Світла й темна теми</li>
-          </ul>
-          <a class="btn btn--dark" href="projects/nocta/" target="_blank" rel="noopener">Відкрити сайт клубу</a>
         </div>
-      </article>
-
-      <div class="cases">
-        <article class="case">
-          <div class="case__media">
-            <img class="case__shot" src="assets/img/demos/guesthouse-desktop.webp" width="1200" height="750" alt="Сайт гостьової садиби в Карпатах: ілюстрація світанку над будиночками та кнопка «Перевірити дати»" loading="lazy">
-            <img class="case__phone" src="assets/img/demos/guesthouse-mobile.webp" width="540" height="1169" alt="" loading="lazy">
-          </div>
-          <div class="case__body">
-            <span class="tag">Односторінковий сайт</span>
-            <h3>Гостьова садиба</h3>
-            <p>Номери, сауна й чан, калькулятор для груп, бронювання через месенджери й віджет світанку.</p>
-          </div>
-        </article>
-        <article class="case">
-          <div class="case__media">
-            <img class="case__shot" src="assets/img/demos/barber-desktop.webp" width="1200" height="750" alt="Сайт барбершопу: темно-бірюзовий перший екран із фото барберів за роботою та кнопкою «Записатися»" loading="lazy">
-            <img class="case__phone" src="assets/img/demos/barber-mobile.webp" width="540" height="1169" alt="" loading="lazy">
-          </div>
-          <div class="case__body">
-            <span class="tag">Сайт-візитка</span>
-            <h3>Барбершоп</h3>
-            <p>Послуги з цінами, барбери, фото робіт, відгуки та вікно запису. Світла й темна теми.</p>
-          </div>
-        </article>
-        <article class="case">
-          <div class="case__media">
-            <img class="case__shot" src="assets/img/demos/club-desktop.webp" width="1200" height="750" alt="Сайт комп'ютерного клубу: темний зелений екран із лічильником вільних місць" loading="lazy">
-            <img class="case__phone" src="assets/img/demos/club-mobile.webp" width="540" height="1169" alt="" loading="lazy">
-          </div>
-          <div class="case__body">
-            <span class="tag">Односторінковий сайт</span>
-            <h3>Комп'ютерний клуб</h3>
-            <p>Схема залу з вільними й зайнятими місцями, обладнання та ігри, ціни й дорога до клубу.</p>
-          </div>
-        </article>
-      </div>
+        <figcaption class="rig3d__cap">
+          <span><b>Комп'ютерний клуб NOCTA.</b> 3D-модель ігрового ПК з мого останнього сайту.</span>
+          <a class="link-arrow" href="projects/nocta/" target="_blank" rel="noopener">Відкрити сайт клубу</a>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
