@@ -1,0 +1,127 @@
+/* ===== Little Claudes + hero build intro ===== */
+:root {
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-io: cubic-bezier(.77, 0, .175, 1);
+  --sk: #E2D9C8;
+  --sk-line: #C9BCA4;
+  --clawd: #D97757;
+}
+
+/* --- Intro: wireframes first, then each part snaps in when a Claude builds it --- */
+.intro [data-enter] .m-in { animation: none; }
+.intro [data-wire="text"], .intro [data-wire="pill"], .intro [data-wire="facts"] { position: relative; }
+.intro [data-wire]:not(.is-built) { color: transparent; }
+.intro [data-wire]:not(.is-built) > * { opacity: 0; }
+.intro [data-wire]::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 6px;
+  clip-path: inset(0 100% 0 0);
+  animation: wire .6s var(--ease-out) forwards;
+  transition: opacity .25s var(--ease-out);
+}
+.intro [data-wire].is-built::after { opacity: 0; }
+.intro [data-wire].is-built { animation: snap .45s var(--ease-out) both; }
+.intro [data-wire].is-built > * { opacity: 1; transition: opacity .3s var(--ease-out); }
+@keyframes wire { to { clip-path: inset(0 0 0 0); } }
+@keyframes snap { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+
+.intro [data-wire="text"]::after {
+  background: repeating-linear-gradient(to bottom, transparent 0 .22lh, var(--sk) .22lh .78lh, transparent .78lh 1lh);
+  border-radius: 4px;
+}
+.intro .eyebrow[data-wire]::after { right: auto; width: 15em; }
+.intro [data-wire="pill"]::after { right: auto; width: min(100%, 200px); height: 56px; border-radius: 999px; background: var(--sk); }
+.intro [data-wire="facts"]::after {
+  background:
+    linear-gradient(var(--sk-line), var(--sk-line)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--sk), var(--sk)) 0 30px / 96px 22px no-repeat,
+    linear-gradient(var(--sk), var(--sk)) 0 58px / 70px 12px no-repeat,
+    linear-gradient(var(--sk), var(--sk)) 140px 30px / 80px 22px no-repeat,
+    linear-gradient(var(--sk), var(--sk)) 140px 58px / 64px 12px no-repeat,
+    linear-gradient(var(--sk), var(--sk)) 260px 30px / 100px 22px no-repeat,
+    linear-gradient(var(--sk), var(--sk)) 260px 58px / 84px 12px no-repeat;
+  border-radius: 0;
+}
+.intro .browser[data-wire]:not(.is-built) { background: transparent; border-color: transparent; box-shadow: none; }
+.intro .phone[data-wire]:not(.is-built) { background: transparent; box-shadow: none; }
+.intro [data-wire="frame"]::after, .intro [data-wire="phone"]::after {
+  border: 2px dashed var(--sk-line);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 39px, rgba(201,188,164,.35) 39px 40px),
+    repeating-linear-gradient(0deg, transparent 0 39px, rgba(201,188,164,.35) 39px 40px);
+}
+.intro [data-wire="frame"]::after { border-radius: 14px; }
+.intro [data-wire="phone"]::after { border-radius: 26px; background: rgba(226,217,200,.5); }
+
+/* Wire draw order: lead first, support close behind, the picture as one beat */
+.intro h1[data-wire]::after { animation-delay: 0ms; }
+.intro .eyebrow[data-wire]::after { animation-delay: 60ms; }
+.intro .lead[data-wire]::after { animation-delay: 110ms; }
+.intro .browser[data-wire]::after { animation-delay: 140ms; }
+.intro .hero__actions[data-wire]::after { animation-delay: 180ms; }
+.intro .phone[data-wire]::after { animation-delay: 220ms; }
+.intro .hero__facts[data-wire]::after { animation-delay: 240ms; }
+
+/* --- The crew layer: page coordinates, clipped so nobody makes the page scroll sideways --- */
+.crew { position: absolute; top: 0; left: 0; width: 100%; height: 0; overflow: hidden; pointer-events: none; z-index: 30; }
+.clawd {
+  position: absolute; left: 0; top: 0; width: 42px; height: 36px;
+  pointer-events: auto; will-change: transform; transform: translate3d(-100px, 0, 0);
+}
+.clawd__face { display: block; width: 100%; height: 100%; transition: transform .2s var(--ease-out); }
+.clawd.is-left .clawd__face { transform: scaleX(-1); }
+.clawd svg { display: block; width: 100%; height: 100%; overflow: visible; shape-rendering: crispEdges; transform-origin: 50% 100%; }
+.clawd svg g { transform-box: fill-box; transform-origin: center; }
+
+.c-block { fill: var(--blk, #15171C); }
+.c-carry { opacity: 0; transform: translateY(2px); transition: opacity .15s var(--ease-out), transform .2s var(--ease-out); }
+.clawd.carry .c-carry { opacity: 1; transform: none; }
+.c-arms { transition: transform .15s var(--ease-out); }
+.clawd.carry .c-arms { transform: translateY(-3px); }
+.c-mag { display: none; }
+.clawd.mag .c-mag { display: inline; animation: scan 5s var(--ease-io) infinite; }
+
+/* Eyes: look (outer group) + blink (inner group) */
+.c-eyes { transition: transform .18s var(--ease-out); }
+.clawd.look-l .c-eyes { transform: translateX(-1px); }
+.clawd.look-r .c-eyes { transform: translateX(1px); }
+.clawd.look-u .c-eyes { transform: translateY(-1px); }
+.clawd.look-d .c-eyes, .clawd.peer .c-eyes { transform: translate(1px, 1px); }
+.c-eyes-in { animation: blink 5.2s infinite; }
+.clawd:nth-child(3n) .c-eyes-in { animation-duration: 6.4s; animation-delay: -2s; }
+.clawd:nth-child(3n+1) .c-eyes-in { animation-duration: 4.4s; animation-delay: -1s; }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.15); } }
+
+/* Idle look-around for Claudes standing still */
+.clawd.idle .c-eyes { animation: lookaround 7s var(--ease-io) infinite; }
+@keyframes lookaround {
+  0%, 18% { transform: none; }
+  24%, 42% { transform: translateX(-1px); }
+  48%, 66% { transform: translateX(1px); }
+  72%, 88% { transform: translateY(-1px); }
+  94%, 100% { transform: none; }
+}
+/* Leaning in to examine something */
+.clawd.peer svg { transform: rotate(7deg); transition: transform .3s var(--ease-out); }
+@keyframes scan { 0%, 100% { transform: translate(0, 0); } 30% { transform: translate(-1px, 1px); } 60% { transform: translate(1px, 0); } }
+
+/* Walking: legs alternate, body bobs */
+.clawd.is-walking .c-legs-a { animation: step .28s steps(1) infinite; }
+.clawd.is-walking .c-legs-b { animation: step .28s steps(1) infinite; animation-delay: -.14s; }
+.clawd.is-walking svg { animation: bob .28s steps(1) infinite; }
+@keyframes step { 50% { transform: translateY(-1px); } }
+@keyframes bob { 50% { transform: translateY(-2px); } }
+
+/* Building: quick taps */
+.clawd.is-hammer svg { animation: tap .12s var(--ease-out) 4 alternate; }
+@keyframes tap { to { transform: translateY(-6px) rotate(-8deg); } }
+
+/* Click: a happy hop */
+.clawd.is-hop svg { animation: hop .5s var(--ease-out); }
+@keyframes hop { 0% { transform: none; } 35% { transform: translateY(-16px) rotate(-6deg); } 70% { transform: translateY(0) scaleY(.92); } 100% { transform: none; } }
+
+/* Off screen: everything rests */
+.clawd.is-off, .clawd.is-off * { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .clawd *, .clawd { animation: none !important; transition: none !important; }
+}
